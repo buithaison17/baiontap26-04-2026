@@ -12,7 +12,9 @@
 </head>
 <body>
 <div class="container mx-auto">
-    <h1 class="text-center">Thêm Todo</h1>
+    <h1 class="text-center">
+        <span th:text="#{headerTodos}"></span>
+    </h1>
     <form th:action="@{/add-todo(id=${todo.id})}" method="post" th:object="${todo}" class="mx-auto">
         <div class="form-group">
             <label for="content">Nội dung</label>

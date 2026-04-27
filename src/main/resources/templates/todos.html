@@ -12,10 +12,16 @@
 </head>
 <body>
 <div class="container mx-auto">
-    <h1 class="text-center">Danh sách todo</h1>
+    <h1 class="text-center" th:text="#{headerTodos}"></h1>
+    <h2 th:text="'Xin chào ' + ${session.ownerName}"></h2>
     <a th:href="@{/add-todo}" class="btn btn-primary">Thêm todo</a>
     <div th:if="${message}" class="alert alert-success">
         <p th:text="${message}"></p>
+    </div>
+    <div class="my-3">
+        <div>Đổi ngôn ngữ</div>
+        <a href="?lang=vi">Tiếng Việt</a>
+        <a href="?lang=en">Tiếng Anh</a>
     </div>
     <table class="table table-striped mx-auto">
         <thead>
@@ -36,8 +42,13 @@
             <td th:text="${todo.status}"></td>
             <td th:text="${todo.priority}"></td>
             <td>
-                <a onclick="return confirm('Bạn có chắc chắn muốn xóa todo này?')" th:href="@{/delete(id=${todo.id})}">Xoá</a>
-                <a th:href="@{/todos/edit/{id}(id=${todo.id})}">Chỉnh sửa</a>
+                <a onclick="return confirm('Bạn có chắc chắn muốn xóa todo này?')"
+                   th:href="@{/delete(id=${todo.id})}">
+                    <span th:text="#{btnUpdate}"></span>
+                </a>
+                <a th:href="@{/todos/edit/{id}(id=${todo.id})}">
+                    <span th:text="#{btnUpdate}"></span>
+                </a>
             </td>
         </tr>
         </tbody>

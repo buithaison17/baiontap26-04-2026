@@ -2,6 +2,7 @@ package com.example.todoapp.controller;
 
 import com.example.todoapp.model.dto.TodoDTO;
 import com.example.todoapp.service.TodoService;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,14 +18,42 @@ public class TodoController {
         this.todoService = todoService;
     }
 
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+
+    @PostMapping("/login")
+    public String login(
+            HttpSession session,
+            @RequestParam("username") String username
+    ) {
+        if (username != null && !username.isBlank()) {
+            session.setAttribute("ownerName", username);
+            return "redirect:/todos";
+        }
+        return "login";
+    }
+
     @GetMapping("/todos")
-    public String listTodos(Model model) {
+    public String listTodos(
+            Model model,
+            HttpSession session) {
+        if (session.getAttribute("ownerName") == null) {
+            return "redirect:/login";
+        }
         model.addAttribute("todos", todoService.findAll());
         return "todos";
     }
 
     @GetMapping("/add-todo")
-    public String showAddTodoForm(Model model) {
+    public String showAddTodoForm(
+            Model model,
+            HttpSession session
+    ) {
+        if (session.getAttribute("ownerName") == null) {
+            return "redirect:/login";
+        }
         model.addAttribute("todo", new TodoDTO());
         return "todoForm";
     }
